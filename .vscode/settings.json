@@ -1,6 +1,0 @@
-{
-  "java.project.sourcePaths": ["."],
-  "java.project.outputPath": "build",
-  "java.debug.settings.console": "integratedTerminal",
-  "files.encoding": "utf8"
-}
