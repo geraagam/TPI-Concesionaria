@@ -1,0 +1,204 @@
+GUIA DE CAPAS - CONCESIONARIA
+
+El proyecto separa la entrada por consola, las reglas del negocio y el
+guardado de datos. Cada capa tiene una responsabilidad facil de identificar.
+Las carpetas tambien representan paquetes Java, por eso cada archivo empieza
+con una declaracion package y usa imports para clases de otros paquetes.
+
+ESTRUCTURA DE CARPETAS
+
+concesionaria\Main.java
+concesionaria\presentacion\ConsolaConcesionaria.java
+concesionaria\negocio\ConcesionariaService.java
+concesionaria\datos\PersistenciaVehiculos.java
+concesionaria\modelo\... (Vehiculo, Auto, Camioneta, Moto, enums e Inventario)
+concesionaria\excepciones\... (excepciones propias)
+
+El nombre de paquete debe coincidir con la carpeta. Por ejemplo,
+package concesionaria.modelo; va en los archivos dentro de modelo.
+
+MAPA DE CAPAS
+
+Main
+  -> Inicia la aplicacion y conecta las clases.
+
+Presentacion: ConsolaConcesionaria
+  -> Muestra el menu, lee datos con Scanner y muestra resultados.
+  -> Llama a ConcesionariaService; no manipula directamente la lista o archivo.
+
+Negocio: ConcesionariaService
+  -> Aplica reglas, por ejemplo patente obligatoria y patente unica.
+  -> Crea los objetos, busca, agrega, lista y elimina vehiculos.
+  -> Pide guardar los cambios a PersistenciaVehiculos.
+
+Datos: PersistenciaVehiculos e Inventario<T>
+  -> PersistenciaVehiculos lee y escribe vehiculos.dat.
+  -> Inventario<T> mantiene la coleccion de vehiculos en memoria.
+
+Modelo: Vehiculo, Auto, Camioneta, Moto, enums e interfaces
+  -> Representa la informacion y los tipos del dominio.
+
+1. concesionaria.Main - PUNTO DE ENTRADA
+
+Main no tiene el menu ni las reglas del negocio.
+Carga Inventario<Vehiculo> desde PersistenciaVehiculos.
+Crea ConcesionariaService con ese inventario.
+Crea ConsolaConcesionaria con el servicio y llama a iniciar().
+Si ocurre un error al cargar el archivo, muestra el mensaje.
+
+2. concesionaria.presentacion.ConsolaConcesionaria - PRESENTACION POR CONSOLA
+
+Esta clase contiene Scanner y los mensajes que ve el usuario.
+iniciar() muestra el menu y deriva las opciones:
+  1: pide datos y solicita al servicio agregar un vehiculo.
+  2: solicita la lista al servicio y muestra cada detalle.
+  3: pide una marca y muestra los resultados o avisa si no hay.
+  4: pide una patente y solicita la eliminacion al servicio.
+  0: pide al servicio guardar antes de salir.
+
+La consola convierte texto a numeros y muestra los errores.
+No escribe vehiculos.dat ni agrega elementos directamente a la coleccion.
+
+3. concesionaria.negocio.ConcesionariaService - NEGOCIO
+
+El servicio recibe Inventario<Vehiculo> desde Main.
+agregarAuto(), agregarCamioneta() y agregarMoto() construyen el modelo
+correspondiente y usan una operacion comun para validar y guardar.
+La patente no puede estar vacia ni repetirse, incluso entre tipos distintos.
+buscarPorMarca() devuelve los vehiculos cuya marca coincide.
+eliminarPorPatente() encuentra el vehiculo, lo elimina o informa que no existe.
+listar(), cantidad() y estaVacio() consultan el inventario.
+guardar() solicita a la capa de datos guardar el inventario.
+
+El servicio lanza excepciones de negocio, como
+VehiculoDuplicadoException y VehiculoNoEncontradoException.
+La consola las recibe y decide como informar el problema al usuario.
+
+4. concesionaria.datos.PersistenciaVehiculos - DATOS EN ARCHIVO
+
+Esta clase es la unica que conoce el nombre del archivo vehiculos.dat.
+cargar() devuelve un inventario vacio si el archivo todavia no existe;
+si ya existe, recupera el inventario serializado.
+guardar() serializa el inventario en el archivo.
+Inventario y Vehiculo implementan Serializable para guardar los objetos.
+
+5. concesionaria.modelo.Inventario - COLECCION GENERICA
+
+Inventario<T> contiene una ArrayList<T>.
+En esta aplicacion se usa como Inventario<Vehiculo>.
+agregar(), contiene(), eliminar() y estaVacio() administran la lista.
+Implementa Iterable para que las otras clases la recorran con for-each.
+Implementa Serializable para que PersistenciaVehiculos pueda guardarla.
+
+6. concesionaria.modelo - VEHICULO, AUTO, CAMIONETA Y MOTO
+
+Vehiculo es abstracta y contiene los datos compartidos, como patente, marca,
+modelo, anio, color, kilometraje y condicion. Tambien valida el anio.
+
+Auto, Camioneta y Moto heredan de Vehiculo. Auto y Camioneta guardan un tipo
+de carroceria; Moto guarda un TipoMoto. Cada clase implementa mostrarDetalle()
+de forma propia. Al recorrerlos como Vehiculo, Java llama a la implementacion
+que corresponde al objeto: esto es polimorfismo.
+
+Mostrable define el metodo mostrarDetalle().
+Condicion, TipoCarroceria y TipoMoto limitan las opciones a valores validos.
+AnioInvalidoException representa un anio fuera del rango permitido.
+VehiculoDuplicadoException representa una patente ya registrada.
+VehiculoNoEncontradoException representa una patente que no existe.
+
+COMO AGREGAR UNA FUNCION NUEVA
+
+Antes de programar, decide que hace la funcion y que datos necesita. Luego
+agrega cada parte en la capa que corresponde:
+
+1. ConsolaConcesionaria: agrega una opcion al menu, lee los datos y llama
+   al servicio. Aqui van Scanner, mensajes y opciones del menu.
+2. ConcesionariaService: agrega el metodo que realiza la operacion y aplica
+   las reglas. Aqui no se debe pedir datos con Scanner ni imprimir el menu.
+3. PersistenciaVehiculos: solo se modifica si la funcion necesita cambiar
+   como se guardan o cargan los datos.
+4. Modelo: solo se modifica si hace falta un dato nuevo o un tipo de vehiculo.
+5. Main: normalmente no se modifica; solo inicia y conecta las capas.
+
+EJEMPLO: BUSCAR VEHICULOS POR MODELO
+
+Paso 1. Agregar la operacion de busqueda a
+concesionaria/negocio/ConcesionariaService.java, dentro de la clase y antes
+de su ultima llave:
+
+    public ArrayList<Vehiculo> buscarPorModelo(String modelo) {
+        ArrayList<Vehiculo> encontrados = new ArrayList<>();
+        for (Vehiculo vehiculo : inventario) {
+            if (vehiculo.getModelo().equalsIgnoreCase(modelo)) {
+                encontrados.add(vehiculo);
+            }
+        }
+        return encontrados;
+    }
+
+ArrayList ya esta importada en el servicio. Este metodo solo consulta los
+datos, por eso no necesita guardar cambios ni modificar PersistenciaVehiculos.
+
+Paso 2. En concesionaria/presentacion/ConsolaConcesionaria.java, agrega una
+opcion al metodo mostrarMenu():
+
+    System.out.println("5. Buscar por modelo");
+
+Luego agrega una rama al switch dentro de iniciar():
+
+    case 5:
+        buscarPorModelo(sc);
+        break;
+
+Paso 3. En la misma clase de consola, agrega este metodo antes de la ultima
+llave de ConsolaConcesionaria:
+
+    private void buscarPorModelo(Scanner sc) {
+        System.out.print("Modelo a buscar: ");
+        String modelo = sc.nextLine();
+        Iterable<Vehiculo> encontrados = servicio.buscarPorModelo(modelo);
+
+        boolean encontro = false;
+        for (Vehiculo vehiculo : encontrados) {
+            vehiculo.mostrarDetalle();
+            encontro = true;
+        }
+        if (!encontro) {
+            System.out.println("No se encontraron vehiculos de ese modelo");
+        }
+    }
+
+Con esto, la consola recoge la busqueda y el servicio encuentra resultados.
+No se cambia Main, el modelo ni la persistencia.
+
+LISTA RAPIDA PARA OTRAS FUNCIONES
+
+- Solo mostrar un menu, pedir informacion o imprimir: ConsolaConcesionaria.
+- Validar reglas, buscar, agregar o eliminar: ConcesionariaService.
+- Cambiar la forma de leer/escribir el archivo: PersistenciaVehiculos.
+- Agregar un atributo o una clase de vehiculo: paquete modelo.
+- Crear una excepcion de negocio nueva: paquete excepciones.
+- Conectar una nueva dependencia al iniciar: Main.
+
+RECORRIDO DE ALTA
+
+1. concesionaria.Main inicia la aplicacion y prepara las capas.
+2. ConsolaConcesionaria pide los datos al usuario.
+3. La consola llama a agregarAuto(), agregarCamioneta() o agregarMoto().
+4. ConcesionariaService construye el objeto y valida la patente.
+5. Inventario<Vehiculo> agrega el objeto a la coleccion.
+6. ConcesionariaService pide a PersistenciaVehiculos guardar la coleccion.
+7. En el proximo inicio, Main carga esos datos y los entrega al servicio.
+
+EJECUCION
+
+En Visual Studio Code, abrir concesionaria\Main.java y elegir Run Java.
+El nombre completo de la clase principal ahora es concesionaria.Main.
+
+RESUMEN PARA EXPLICAR AL DOCENTE
+
+"Main conecta las partes, pero no contiene el menu ni las reglas. La capa de
+presentacion es ConsolaConcesionaria y maneja la entrada/salida. La capa de
+negocio es ConcesionariaService y valida y opera sobre los vehiculos. La capa
+de datos es PersistenciaVehiculos, que guarda y carga vehiculos.dat. El modelo
+esta en Vehiculo, Auto, Camioneta y Moto; Inventario<T> mantiene la coleccion."
