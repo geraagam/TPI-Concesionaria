@@ -1,0 +1,62 @@
+digraph arquitectura {
+  graph [rankdir=TB, nodesep=0.5, ranksep=0.8, fontname="DejaVu Sans", labelloc=t, fontsize=18, compound=true,
+         label="Arquitectura en capas - Concesionaria"];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10];
+
+  Main [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#ECEFF1">
+      <TR><TD><B>Main</B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ main(String[]) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  subgraph cluster_pres { label="Presentación (concesionaria.presentacion)"; style="rounded,filled"; fillcolor="#E3F2FD"; color="#90CAF9";
+    Consola [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD><B>ConsolaConcesionaria</B></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">- servicio: ConcesionariaService<BR ALIGN="LEFT"/></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">+ iniciar()<BR ALIGN="LEFT"/>- agregarVehiculo(Scanner)<BR ALIGN="LEFT"/>- listarVehiculos()<BR ALIGN="LEFT"/>- buscarPorMarca(Scanner)<BR ALIGN="LEFT"/>- eliminarVehiculo(Scanner)<BR ALIGN="LEFT"/>- mostrarValorTotal()<BR ALIGN="LEFT"/>- elegir(Scanner, String, E[]): E {genérico}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_neg { label="Negocio (concesionaria.negocio)"; style="rounded,filled"; fillcolor="#E8F5E9"; color="#A5D6A7";
+    Servicio [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD><B>ConcesionariaService</B></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">- inventario: Inventario&lt;Vehiculo&gt;<BR ALIGN="LEFT"/></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">+ agregarAuto(...) / agregarCamioneta(...) / agregarMoto(...)<BR ALIGN="LEFT"/>+ eliminarPorPatente(String)<BR ALIGN="LEFT"/>+ listar(): Iterable&lt;Vehiculo&gt;<BR ALIGN="LEFT"/>+ buscarPorMarca(String): List&lt;Vehiculo&gt;<BR ALIGN="LEFT"/>+ valorTotalStock(): double<BR ALIGN="LEFT"/>+ cantidad() / estaVacio() / guardar()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_dat { label="Datos (concesionaria.datos)"; style="rounded,filled"; fillcolor="#FFF8E1"; color="#FFE082";
+    Persistencia [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD><B>PersistenciaVehiculos</B></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">- ARCHIVO: String = "vehiculos.dat"<BR ALIGN="LEFT"/></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">+ cargar(): Inventario&lt;Vehiculo&gt; {static}<BR ALIGN="LEFT"/>+ guardar(Inventario&lt;Vehiculo&gt;) {static}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_mod { label="Modelo (concesionaria.modelo)"; style="rounded,filled"; fillcolor="#F3E5F5"; color="#CE93D8";
+    Inventario [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD><B>Inventario&lt;T&gt;</B></TD></TR><HR/>
+        <TR><TD ALIGN="LEFT">- elementos: ArrayList&lt;T&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    Vehiculo [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD><I>&lt;&lt;abstract&gt;&gt;</I><BR/><B><I>Vehiculo</I></B><BR/>(Auto, Camioneta, Moto)<BR/>ver modelo.png</TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_exc { label="Excepciones propias (concesionaria.excepciones)"; style="rounded,filled"; fillcolor="#FFEBEE"; color="#EF9A9A";
+    Exception [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white">
+        <TR><TD ALIGN="LEFT"><B>extienden java.lang.Exception:</B><BR ALIGN="LEFT"/>AnioInvalidoException<BR ALIGN="LEFT"/>DatoInvalidoException<BR ALIGN="LEFT"/>VehiculoDuplicadoException<BR ALIGN="LEFT"/>VehiculoNoEncontradoException<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  Main -> Consola [arrowhead=vee, style=dashed, label=" crea"];
+  Main -> Servicio [arrowhead=vee, style=dashed, label=" crea"];
+  Main -> Persistencia [arrowhead=vee, style=dashed, label=" carga"];
+  Consola -> Servicio [arrowhead=vee, label=" usa"];
+  Servicio -> Inventario [arrowhead=vee, label=" tiene (Inventario<Vehiculo>)"];
+  Servicio -> Persistencia [arrowhead=vee, style=dashed, label=" guarda con"];
+  Persistencia -> Inventario [arrowhead=vee, style=dashed, label=" lee/escribe"];
+  Inventario -> Vehiculo [arrowhead=odiamond, label=" contiene"];
+  Servicio -> Exception [arrowhead=vee, style=dashed, label=" lanza"];
+  Consola -> Exception [arrowhead=vee, style=dashed, label=" captura"];
+}
