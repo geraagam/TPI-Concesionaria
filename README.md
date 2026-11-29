@@ -71,8 +71,8 @@ vehiculos.dat                         Datos de ejemplo (5 vehículos)
 - **Código comentado:** todos los archivos `.java` tienen un comentario en cada línea relevante (con `//`) además del JavaDoc, para poder entender qué hace cada instrucción.
 - **Documentación técnica:** [`docs/Documentacion_Tecnica.md`](docs/Documentacion_Tecnica.md)
 - **Diagramas UML:** [`docs/uml/modelo.png`](docs/uml/modelo.png) y [`docs/uml/arquitectura.png`](docs/uml/arquitectura.png)
-- **JavaDoc:** abrir `docs/api/index.html` en el navegador. Para regenerarlo:
+- **JavaDoc:** abrir `docs/Java Doc/index.html` en el navegador. Para regenerarlo:
   ```
-  javadoc -encoding UTF-8 -docencoding UTF-8 -d docs/api -sourcepath . -subpackages concesionaria
+  javadoc -encoding UTF-8 -docencoding UTF-8 -d "docs/Java Doc" -sourcepath . -subpackages concesionaria
   ```
 - **Regenerar los diagramas** (requiere [Graphviz](https://graphviz.org)): `dot -Tpng -Gdpi=130 docs/uml/modelo.dot -o docs/uml/modelo.png`

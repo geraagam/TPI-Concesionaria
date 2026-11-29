@@ -98,7 +98,7 @@ Menú con opciones 1–5 y 0. Funciones de lectura reutilizables (`leerTexto`, `
 | 11 | Persistencia | `PersistenciaVehiculos` (`vehiculos.dat`) |
 | 12 | Genéricos | `Inventario<T>`, `requerir`, `elegir` |
 | 13 | UML | `docs/uml/modelo.png`, `docs/uml/arquitectura.png` |
-| 14 | Documentación | JavaDoc en todas las clases y métodos públicos, comentarios `//` en las líneas clave, `docs/api`, este documento |
+| 14 | Documentación | JavaDoc en todas las clases y métodos públicos, comentarios `//` en las líneas clave, `docs/Java Doc`, este documento |
 
 ## 10. Pruebas manuales realizadas
 
