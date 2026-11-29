@@ -62,7 +62,7 @@ concesionaria/
 docs/
 ├── Documentacion_Tecnica.md          Arquitectura, decisiones, reglas y cobertura de la consigna
 ├── uml/                              Diagramas de clases (PNG y fuente .dot)
-└── api/                              JavaDoc generado (abrir index.html)
+└── Java Doc/                              JavaDoc generado (abrir index.html)
 vehiculos.dat                         Datos de ejemplo (5 vehículos)
 ```
 
