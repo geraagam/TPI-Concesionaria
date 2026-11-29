@@ -70,7 +70,6 @@ vehiculos.dat                         Datos de ejemplo (5 vehículos)
 
 - **Código comentado:** todos los archivos `.java` tienen un comentario en cada línea relevante (con `//`) además del JavaDoc, para poder entender qué hace cada instrucción.
 - **Documentación técnica:** [`docs/Documentacion_Tecnica.md`](docs/Documentacion_Tecnica.md)
-- **Guía para explicar el programa:** [`docs/Guia_Explicacion_Programa.md`](docs/Guia_Explicacion_Programa.md)
 - **Diagramas UML:** [`docs/uml/modelo.png`](docs/uml/modelo.png) y [`docs/uml/arquitectura.png`](docs/uml/arquitectura.png)
 - **JavaDoc:** abrir `docs/Java Doc/index.html` en el navegador. Para regenerarlo:
   ```
