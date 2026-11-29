@@ -28,7 +28,7 @@ Es un programa de consola para administrar autos, camionetas y motos. Al iniciar
 - Para un alta, los métodos `agregarAuto`, `agregarCamioneta` y `agregarMoto` crean el objeto del tipo elegido: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L57).
 - Los tres métodos delegan en `agregarYGuardar`: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L78). Allí se comprueba si el vehículo ya está (`contiene`), se agrega (`agregar`) y se persiste.
 - Para eliminar, `eliminarPorPatente` busca el vehículo, lo saca del inventario y guarda el resultado: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L93).
-- `buscarPorMarca`, `listar` y `valorTotalStock` contienen otras operaciones de consulta: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L134), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L144), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L159).
+- `buscarPorMarca`, `listar` y `valorTotalStock` contienen otras operaciones de consulta: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L149), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L139), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L164).
 
 ### Modelo e inventario
 
@@ -42,7 +42,7 @@ Es un programa de consola para administrar autos, camionetas y motos. Al iniciar
 ### Guardado y errores
 
 - **`PersistenciaVehiculos`** carga `vehiculos.dat` con `cargar()` y guarda el inventario con `guardar()`: [`PersistenciaVehiculos.java`](../concesionaria/datos/PersistenciaVehiculos.java#L28), [`PersistenciaVehiculos.java`](../concesionaria/datos/PersistenciaVehiculos.java#L51).
-- `Main` carga al iniciar; el servicio pide guardar después de un alta o una baja y también ofrece `guardar()` para la salida: [`Main.java`](../concesionaria/Main.java#L24), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L83), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L172).
+- `Main` carga al iniciar; el servicio pide guardar después de un alta o una baja y también ofrece `guardar()` para la salida: [`Main.java`](../concesionaria/Main.java#L24), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L83), [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L177).
 - **Excepciones propias:** `AnioInvalidoException` y `DatoInvalidoException` informan datos inválidos; `VehiculoDuplicadoException` evita patentes repetidas; `VehiculoNoEncontradoException` informa una patente inexistente. La consola las captura y muestra mensajes: [`ConsolaConcesionaria.java`](../concesionaria/presentacion/ConsolaConcesionaria.java#L185), [`ConsolaConcesionaria.java`](../concesionaria/presentacion/ConsolaConcesionaria.java#L223).
 
 ## Ejemplo para explicar un alta
@@ -58,7 +58,7 @@ Podés contar el alta de un auto en este orden:
 
 ## Cómo explicar `equals` y `contains`
 
-`Vehiculo.equals()` considera iguales dos vehículos que tienen la misma patente: [`Vehiculo.java`](../concesionaria/modelo/Vehiculo.java#L299). `Inventario.contiene()` llama a `ArrayList.contains()`, que usa esa comparación: [`Inventario.java`](../concesionaria/modelo/Inventario.java#L37). El servicio usa `contiene()` antes de agregar un vehículo y rechaza el duplicado: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L79).
+`Vehiculo.equals()` considera iguales dos vehículos que tienen la misma patente: [`Vehiculo.java`](../concesionaria/modelo/Vehiculo.java#L303). `Inventario.contiene()` llama a `ArrayList.contains()`, que usa esa comparación: [`Inventario.java`](../concesionaria/modelo/Inventario.java#L37). El servicio usa `contiene()` antes de agregar un vehículo y rechaza el duplicado: [`ConcesionariaService.java`](../concesionaria/negocio/ConcesionariaService.java#L79).
 
 Por eso, `equals` no busca por sí solo: define cómo comparar dos vehículos. `contains` recorre la lista y utiliza esa definición.
 

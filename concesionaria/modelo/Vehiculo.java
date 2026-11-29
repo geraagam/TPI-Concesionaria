@@ -125,7 +125,11 @@ public abstract class Vehiculo implements Mostrable, Serializable { // abstract:
      * @return texto con el importe formateado
      */
     public static String formatearPesos(Double valor) {
-        return valor == null ? "s/d" : String.format(LOCALE_AR, "$%,.2f", valor);
+        if (valor == null) {
+            return "s/d";
+        } else {
+            return String.format(LOCALE_AR, "$%,.2f", valor);
+        }
     }
 
     // ---------------------------------------------------------------- getters y setters

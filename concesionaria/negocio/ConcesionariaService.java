@@ -91,7 +91,12 @@ public class ConcesionariaService {
      * @throws IOException                   si falla el guardado en archivo
      */
     public void eliminarPorPatente(String patente) throws VehiculoNoEncontradoException, IOException {
-        String buscada = patente == null ? "" : patente.trim();
+        String buscada;
+        if (patente == null) {
+            buscada = "";
+        } else {
+            buscada = patente.trim();
+        }
         Vehiculo encontrado = null;
 
         for (Vehiculo vehiculo : inventario) {
